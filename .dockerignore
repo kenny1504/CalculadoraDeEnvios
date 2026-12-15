@@ -1,0 +1,7 @@
+*
+!src/
+!src/**
+!config.json
+!server.mjs
+!build.mjs
+!Dockerfile

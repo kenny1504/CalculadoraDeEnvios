@@ -1,0 +1,12 @@
+{
+  "name": "mapa-envios-managua",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "engines":{"node":">=22.0.0"},
+  "scripts":{
+    "build":"node build.mjs",
+    "start":"node server.mjs",
+    "test":"node tests/enlaces.cjs && node tests/mapa.cjs && node --test tests/servidor.test.mjs"
+  }
+}
