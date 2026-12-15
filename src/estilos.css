@@ -11,18 +11,17 @@ a{color:inherit;text-decoration-color:#96adbf;text-underline-offset:2px}
 svg{width:19px;height:19px;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.85;fill:none;flex-shrink:0;vertical-align:middle}
 h1,h2{font-weight:710;letter-spacing:-.035em;line-height:1.25}
 h1{font-size:1.33rem}h2{font-size:1.14rem}
-header,.flex,.actions,.editbtns,.topline,.origin,.statusline,.priceRow,.find,.resultHead,footer,.mapBtns,.cmd,.heading{display:flex;align-items:center}
+header,.flex,.actions,.topline,.origin,.statusline,.priceRow,.find,.resultHead,footer,.mapBtns,.cmd,.heading{display:flex;align-items:center}
 header{height:72px;padding:0 28px;background:#fff;justify-content:space-between;border-bottom:1px solid #d4dfe8;gap:16px}
-.heading{gap:12px}.heading svg{height:39px;width:39px;stroke:none}
-.actions,.editbtns{gap:10px}
+.heading{gap:14px;min-width:0}.brandLogo{width:90px;height:44px;object-fit:contain;flex-shrink:0}.brandCopy{min-width:0}.brandCopy p{color:var(--muted);font-size:.76rem;margin-top:3px;line-height:1.2}
+.actions{gap:10px;flex-shrink:0}
 .btn{padding:11px 16px;border:1px solid #d3dee8;border-radius:10px;min-height:42px;background:#fff;color:var(--ink)}
-.btn:hover,.mapBtns button:hover{background:#f0f5fc}.btn.primary{background:var(--brand);border-color:var(--brand);color:white}
-.btn.primary:hover{background:#0e4fb6}.link{color:#165ac2;font-size:.875rem;padding:5px 0}.link:hover{text-decoration:underline}
+.btn:hover,.mapBtns button:hover{background:#f0f5fc}.link{color:#165ac2;font-size:.875rem;padding:5px 0}.link:hover{text-decoration:underline}
 main{display:grid;grid-template-columns:clamp(348px,28vw,405px) minmax(0,1fr);height:calc(100dvh - 72px);min-height:556px}
 aside{display:flex;flex-direction:column;min-width:0;overflow-y:auto;border-right:1px solid #cfdae4;background:white;z-index:2;box-shadow:4px 0 18px #1b344d08}
 section{padding:23px 23px 21px}
 section+section{border-top:1px solid var(--line)}
-#lookup{position:relative;z-index:15}#lookup h2,#panel h2{font-size:1.34rem}
+#lookup{position:relative;z-index:15}#lookup h2{font-size:1.34rem}
 .sub,.hint,.note,.small{color:var(--muted);font-size:.875rem}
 .sub{margin:6px 0 15px}.small{font-size:.8rem}
 .find{border:1.5px solid #b6c7d6;padding:5px 5px 5px 12px;border-radius:12px;gap:8px;background:white}
@@ -52,7 +51,6 @@ form{position:relative}#matches{position:absolute;top:calc(100% + 6px);left:0;ri
 .origin{margin-top:19px}.origin .flex{gap:10px;min-width:0}
 .iconBox{display:grid;place-items:center;width:35px;height:35px;background:var(--grey);border-radius:10px;color:#384e64;flex-shrink:0}
 #originName{font-size:.91rem;line-height:1.34;font-weight:640;word-break:break-word}
-#originBtn{flex-shrink:0}
 #tariffs{flex:1}#list{display:grid;gap:4px;margin:13px -5px 15px}
 .priceRow{gap:12px;border:1px solid transparent;width:100%;border-radius:10px;text-align:left;padding:11px 8px;min-height:52px}
 .priceRow:hover{background:#f4f7fb}
@@ -61,17 +59,7 @@ form{position:relative}#matches{position:absolute;top:calc(100% + 6px);left:0;ri
 .priceRow .zn{font-size:.98rem;font-weight:650}.priceRow .lim{font-size:.85rem;color:var(--mid);font-weight:450;flex:1}
 .priceRow strong{font-size:1.04rem;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.025em}
 .note{font-size:.822rem;line-height:1.5}
-#viewAll{font-size:.82rem}#status{color:#326055;min-height:0;margin-top:8px}
-#panel{padding-bottom:15px}#editHead{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;text-align:left;margin:18px 0 8px;padding:0 5px;font-weight:600;color:#607489;font-size:.815rem}
-.ed{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;min-height:56px;gap:8px;padding:7px 6px;border-radius:10px;border:1px solid transparent}
-.ed button{justify-content:flex-start;gap:6px;font-size:.89rem;font-weight:700}.ed .num{width:23px;height:23px}
-.ed.active{border-color:var(--tone);background:var(--tint)}
-.ed input{padding:8px 6px;border:1px solid #c5d3de;background:white;border-radius:7px;font-size:.94rem;width:100%;text-align:right}
-.ed input:focus{outline:2px solid #5088d4;outline-offset:0}
-#editHint{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
-#editError{color:#aa3d19;font-size:.87rem;margin-top:8px}#editHint strong{color:#20364c}
-#restore{font-size:.842rem;color:#486077}
-.editbtns{margin-top:18px}.editbtns button{flex:1}
+#viewAll{font-size:.82rem}.managedRates{margin-top:10px;font-weight:600;color:#344e65}
 #mapWrap{position:relative;overflow:hidden;min-width:0;min-height:0;isolation:isolate;background:#deeff6}
 #map{width:100%;height:100%;display:block;cursor:crosshair;touch-action:none;-webkit-user-select:none;user-select:none}
 #map.grab{cursor:grabbing}
@@ -86,27 +74,24 @@ footer i{height:12px;border-left:1px solid #aebfca}
 #msg{position:fixed;z-index:30;bottom:28px;left:50%;transform:translateX(-50%);max-width:92%;width:max-content;background:var(--ink);color:white;padding:11px 16px;border-radius:12px;font-size:.9rem;box-shadow:var(--shadow)}
 @media(min-width:851px) and (max-height:805px){header{height:62px}main{height:calc(100dvh - 62px)}section{padding:17px 20px}.sub{margin:5px 0 11px}.priceRow{padding:7px 8px;min-height:44px}#list{gap:1px;margin:9px -4px}.origin{margin-top:12px}#help{margin-top:8px}#result{padding:11px 14px}#amount{font-size:1.65rem}}
 @media(max-width:850px){
- header{height:62px;padding:0 16px;gap:4px}.heading{gap:9px}.heading svg{width:32px;height:32px}h1{font-size:1.13rem}.actions{gap:7px}
+ header{height:62px;padding:0 16px;gap:8px}.heading{gap:10px}.brandLogo{width:70px;height:35px}h1{font-size:1.13rem}.brandCopy p{font-size:.7rem}.actions{gap:7px}
  .actions .btn{padding:8px 11px;min-height:38px}.actions .exportText{display:none}
  main{display:flex;flex-direction:column;min-height:0;height:auto}
  aside{display:contents}section{padding:17px 18px;background:white}
  #mapWrap{order:2;height:clamp(325px,48dvh,580px);flex-shrink:0;border-block:1px solid var(--line)}
- #lookup,#panel{order:1}#tariffs{order:3;border:none}
+ #lookup{order:1}#tariffs{order:3;border:none}
  #lookup h2{font-size:1.15rem}.sub{font-size:.87rem;margin:4px 0 10px}
  #lookup .origin{margin-top:10px}.iconBox{width:29px;height:29px}.iconBox svg{width:17px;height:17px}
  #originName{font-size:.9rem}.origin .small{font-size:.77rem}#help{margin-top:8px}
  #result{padding:11px 13px;margin-top:10px}#amount{font-size:1.65rem}#target{font-size:.94rem;margin-top:3px}
- #query,.ed input{font-size:1rem}.mapBtns{top:10px;right:10px;gap:7px}.mapBtns button{width:38px;height:38px}
+ #query{font-size:1rem}.mapBtns{top:10px;right:10px;gap:7px}.mapBtns button{width:38px;height:38px}
  #list{gap:0;margin:6px -4px}.priceRow{min-height:45px;padding:8px}.priceRow .lim{padding-left:6px}
  footer{font-size:.69rem;gap:4px;bottom:5px;right:5px}
- #panel{padding:13px 15px}#editHead{margin:9px 0 3px}.ed{min-height:42px;padding:3px 4px}.ed input{padding:5px}
- .editbtns{margin-top:10px}.editbtns button{padding:8px;min-height:39px}
- #editHint{margin-top:8px;padding-top:7px}#panel h2{font-size:1.18rem}
  #mapCaption{left:10px;top:10px;font-size:.84rem;padding:7px 11px}
  #copy{display:none}
 }
-@media(max-width:510px){.actions .wide{display:none}.actions .btn{padding:8px 10px}.heading h1{font-size:1.07rem}header{padding:0 13px}.priceRow{font-size:1rem}.actions .btn span.short{display:inline!important}}
-@media(max-width:375px){header .btn svg{width:18px}.actions .btn span.short{display:none!important}.heading h1{font-size:.99rem}}
+@media(max-width:510px){.actions .btn{padding:8px 10px}.heading h1{font-size:1rem}header{padding:0 13px}.priceRow{font-size:1rem}}
+@media(max-width:375px){header .btn svg{width:18px}.heading{gap:8px}.brandLogo{width:62px;height:31px}.heading h1{font-size:.91rem}.brandCopy p{font-size:.66rem}}
 
 #quickRow,.quoteTools,#seePin{display:flex;align-items:center;justify-content:space-between;gap:8px}
 #quickRow{margin-top:10px}

@@ -6,8 +6,8 @@ for(const [k,lines] of Object.entries(D.lines)){
  if(['water','park','airport'].includes(k))path.closePath();
  }layerPaths[k]=path;
 }
-let choice=null,mode='view',editBand=0,filterZone=null;
-let view={x:(R+L)/2,y:(B+T)/2,scale:1,cw:1000,ch:650},knobs=[],hits=[];
+let choice=null,filterZone=null;
+let view={x:(R+L)/2,y:(B+T)/2,scale:1,cw:1000,ch:650},hits=[];
 const screen=(p,v=view)=>[(p[0]-v.x)*v.scale+v.cw/2,(p[1]-v.y)*v.scale+v.ch/2];
 const world=([x,y],v=view)=>[(x-v.cw/2)/v.scale+v.x,(y-v.ch/2)/v.scale+v.y];
 function circ(c,x,y,r,bg,stroke,width=1){c.beginPath();c.arc(x,y,r,0,tau);c.fillStyle=bg;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke()}}
@@ -24,7 +24,7 @@ function pointPath(r){
 function draw(c,v,printing=false,fast=false){
  const {cw:w,ch:h,scale:s}=v;
  const poly=areas.map(pointPath),place=(p)=>screen(p,v);
- if(!printing){knobs=[];hits=[]}
+ if(!printing)hits=[];
  c.save();c.beginPath();c.rect(0,0,w,h);c.clip();c.lineJoin='round';c.lineCap='round';
  c.fillStyle='#eef1f3';c.fillRect(0,0,w,h);
  c.save();c.translate(w/2-v.x*s,h/2-v.y*s);c.scale(s,s);
@@ -44,8 +44,8 @@ function draw(c,v,printing=false,fast=false){
  stroke('runway','#8c8892',3*z);stroke('runway','#ffffff',1.1*z);
  c.save();clip();
  for(let i=0;i<5;i++){
- c.lineWidth=(i===editBand&&mode==='edit'&&!printing?5:3.3)/s;c.strokeStyle='#ffffffcc';c.stroke(poly[i]);
- c.strokeStyle=colors[i];c.lineWidth=(i===editBand&&mode==='edit'&&!printing?3.1:1.75)/s;
+ c.lineWidth=3.3/s;c.strokeStyle='#ffffffcc';c.stroke(poly[i]);
+ c.strokeStyle=colors[i];c.lineWidth=1.75/s;
  c.stroke(poly[i]);
  }
  c.restore();
@@ -59,11 +59,6 @@ function draw(c,v,printing=false,fast=false){
  const homeVisible=within(ox,oy,0)&&!printing;
  if(homeVisible){keep(ox,oy-11,34,55);if(ox>35&&ox<w-35)keep(ox,oy+20,58,24)}
  if(choice&&!printing){const [x,y]=place(choice.p);keep(x,y-17,37,50)}
- if(!printing&&mode==='edit'){
- for(let k=0;k<blocks;k++){
-    const u=dir(k),d=cfg.edges[editBand][k],p=[origin[0]+u[0]*d,origin[1]+u[1]*d],[x,y]=place(p);
-    if(onMap(p)&&within(x,y,4)){knobs.push({k,x,y});keep(x,y,23,23)}
- }}
  const setText=(text,x,y,sz,ang=0,color='#41677d',weight=500,outline=3)=>{
     c.font=weight+' '+sz+'px '+family;
     let wid=c.measureText(text).width,ww=Math.abs(wid*Math.cos(ang))+sz*Math.abs(Math.sin(ang))+7,hh=sz*Math.abs(Math.cos(ang))+wid*Math.abs(Math.sin(ang))+6;
@@ -75,7 +70,7 @@ function draw(c,v,printing=false,fast=false){
  if(overWater(world([lx,ly],v)))setText('Lago Xolotlán',lx,ly,printing?22:16,0,'#217394','italic',0);
  const zoom=s/(w/W);
  const badges=[];
- if((printing||mode==='view'&&!choice&&!fast)&&w>680&&zoom<1.7){
+ if((printing||!choice&&!fast)&&w>680&&zoom<1.7){
    const targets=[[-.06,.54],[.225,.8],[.41,.86],[.61,.82],[.836,.57]];
    const bw=printing?125:93,bh=printing?36:28;
    for(let i=0;i<5;i++){
@@ -161,18 +156,19 @@ function draw(c,v,printing=false,fast=false){
     const [x,y]=place(choice.p),zi=zoneFor(choice.p);
     c.save();c.translate(x,y);c.beginPath();c.moveTo(0,0);c.bezierCurveTo(-5,-8,-15,-14,-15,-24);c.arc(0,-24,15,Math.PI,2*Math.PI);c.bezierCurveTo(15,-14,5,-8,0,0);c.fillStyle=colors[zi]||'#314255';c.fill();c.lineWidth=2.6;c.strokeStyle='white';c.stroke();circ(c,0,-24,5.1,'#fff');c.restore()
  }
- if(!printing&&mode==='edit')for(const {x,y} of knobs){circ(c,x,y,8,'white',colors[editBand],3);circ(c,x,y,3,colors[editBand])}
  const m=[10000,5000,2000,1000,500,200,100,50,20,10].find(q=>q*s<=98)||10;
  const ax=18,ay=h-17;c.fillStyle='#223749';c.fillRect(ax,ay,m*s,2.5);c.fillRect(ax,ay-4,2,5);c.fillRect(ax+m*s-2,ay-4,2,5);
  word(c,m>=1000?m/1000+' km':m+' m',ax,ay-11,printing?16:11.5,'#1f344e',600,'left',3);
  c.restore();
 }
-function poster(canvas){
+function poster(canvas,logo){
  canvas.width=3860;canvas.height=2680;
  const c=canvas.getContext('2d');c.scale(2,2);
  c.fillStyle='#fff';c.fillRect(0,0,1930,1340);
- word(c,'Managua',36,52,43,'#142d43',700,'left');
- word(c,'Tarifas de envío',1894,51,30,'#21394e',600,'right');
+ const logoWidth=70*logo.naturalWidth/logo.naturalHeight;
+ c.drawImage(logo,36,12,logoWidth,70);
+ word(c,'Envíos en Managua - Onstep',60+logoWidth,49,36,'#142d43',700,'left');
+ word(c,'Tarifas oficiales',1894,51,27,'#21394e',600,'right');
  for(let i=0;i<5;i++){
  const x=36+i*1858/5,bw=1858/5;
  c.fillStyle=colors[i];c.fillRect(Math.floor(x),98,Math.ceil(bw)+1,80);

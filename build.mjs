@@ -1,6 +1,5 @@
 // Compila el HTML autocontenido sin instalar herramientas de terceros.
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
-import { createHash } from 'node:crypto';
 import { Script } from 'node:vm';
 
 const read = path => readFile(new URL(path, import.meta.url), 'utf8');
@@ -10,10 +9,9 @@ const [template, css, maps, links, geo, canvas, ui, raw, config] = await Promise
   'src/mapa.js', 'src/interfaz.js', 'src/cartografia.json', 'config.json'
 ].map(read));
 const settings = JSON.parse(config);
-const revision = createHash('sha256').update(JSON.stringify(settings)).digest('hex').slice(0, 16);
+const logo = await readFile(new URL('src/onstep-logo.png', import.meta.url));
 const core = [
   "'use strict';", 'const SETTINGS=' + inline(settings) + ';',
-  'const REVISION=' + inline(revision) + ';',
   'const D=' + inline(JSON.parse(raw)) + ';',
   maps.replace('export function parseLocation', 'function parseLocation'), links.replace(/^export /gm,''), geo
 ].join('\n');
@@ -23,7 +21,8 @@ if (!new Script(core + '\nvalidate(cfg)').runInNewContext({URL})) {
 const code = [core, canvas, ui].join('\n');
 new Script(code);
 if (/<\/script/i.test(code)) throw new Error('Revisá el contenido de los scripts antes de incrustarlos.');
-const html = template.replace('__CSS__', () => css).replace('__CONTENT__', () => code);
+const html = template.replace('__CSS__', () => css).replace('__CONTENT__', () => code)
+  .replace('__ONSTEP_LOGO__', () => 'data:image/png;base64,' + logo.toString('base64'));
 await mkdir(new URL('public/', import.meta.url), {recursive:true});
 await writeFile(new URL('public/index.html', import.meta.url), html);
 console.log('Mapa creado en public/index.html (' + Buffer.byteLength(html) + ' bytes).');
